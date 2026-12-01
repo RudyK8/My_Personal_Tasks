@@ -191,7 +191,7 @@ _Thème sombre_
     Sélecteur                #192A4A
 
 _Année_
-Champ	            Obligatoire	        Exemple
+_Champ_	            _Obligatoire_	    _Exemple_
 Nom	                Oui	                2026–2027
 Niveau d'études	    Non	                L1
 Formation	        Non	                Licence Informatique
@@ -202,7 +202,7 @@ Description	        Non	                Première année de licence
 Identifiant	        Automatique	        Identifiant unique
 
 _Période_
-Champ	                Obligatoire	                Exemple
+_Champ_	                _Obligatoire_	            _Exemple_
 Nom	                    Oui	                        Semestre 1
 Année associée	        Oui	                        2026–2027
 Date de début	        Oui	                        01/09/2026
@@ -211,12 +211,117 @@ Ordre	                Automatique, modifiable	    1
 Description	            Non	                        Premier semestre
 Identifiant	            Automatique	                Identifiant unique
 
+_Fonctionnalité_	                                       _Décision définitive_
+Organisation des périodes	     Modèles prédéfinis et personnalisation complète
+Période active	Détermination automatique avec possibilité de sélection manuelle
+Archivage	                           Proposition automatique avec confirmation
+Transition entre semestres	                          Assistant guidé avec bilan
+Suppression	                         Bloquée tant que des données sont associées
+Nouvelle année	       Création vierge ou duplication de la structure précédente
+Chevauchement des périodes	                   Interdit au sein d'une même année
+Emplacement	                         Paramètres et raccourci depuis le dashboard
+
+_AcademicYear_
+id    string
+name    string
+level    string | null
+program    string | null
+institution    string | null
+startDate    string
+endDate    string
+description    string | null
+archivedAt    string | null
+createdAt    string
+updatedAt    string
+
+_AcademicPeriod_
+id    string
+academicYearId    string
+name    string
+startDate    string
+endDate    string
+order    number
+description    string | null
+archivedAt    string | null
+createdAt    string
+updatedAt    string
+
+**Cartes:**
+_Propriété_	                        _Valeur proposée_
+Largeur	                            3 colonnes sur 12
+Hauteur de référence	            120 px
+Marge intérieure	                16 px
+Espacement entre cartes	            16 px
+Rayon des angles	                12 px
+Taille des icônes	                24 px
+Taille de la valeur	                32 px
+Taille du titre	                    14 px
+Taille du texte secondaire	        12 px
+Transition au survol	            150 ms
+
+_Tâches en attente_
+Clair
+    #E5EEFF
+    #1764E8
+Sombre
+    #1B345D
+    #83B5FF
+
+_Tâches terminées_
+Clair
+    #E3F5EB
+    #16804E
+Sombre
+    #193D38
+    #75DDA5
+
+_Événements à venir_
+Clair
+    #F0E9FF
+    #7954D9
+Sombre
+    #35294F
+    #C2AAFF
+
+_Progression globale_
+Clair
+    #DFF4F6
+    #087E8C
+Sombre
+    #173D49
+    #78DCE6
+
+_Interaction_	                    _Comportement_
+Survol	                            Légère variation de couleur
+Clic	                            Navigation vers le module
+Focus clavier	                    Bordure visible
+Modification d'une donnée	        Recalcul de la valeur
+Changement de semestre	            Actualisation des quatre cartes
+Changement de thème	                Adaptation des couleurs
+Absence de données	                Affichage de 0 ou — selon l'indicateur
+
+_Situation_                _Attente__Terminées__Événements__Taux de réalisation_
+Première utilisation	        0	        0	        0	                —
+Toutes les tâches à faire	   10	        0	        3	              0 %
+Utilisation normale	            5	       12	        3	             71 %
+Toutes les tâches terminées	    0	       17	        2	            100 %
+Semestre futur vide	            0	        0	        0	                —
+Semestre archivé, exemple	    2	       48	        0	             96 %
+
+_Élément_	                _Décision définitive_
+Style graphique	            Fonds colorés pastel
+Tâches en attente	        Répartition des statuts et nombre de retards
+Tâches terminées	        Nombre terminé cette semaine
+Événements à venir	        Période personnalisable, 7 jours par défaut
+Cours habituels	            Exclusion par défaut, inclusion configurable
+Quatrième carte	            Taux de réalisation des tâches
+Interaction au clic	        Navigation vers le module avec les filtres adaptés
+Animation numérique	        À l'ouverture du dashboard, selon les préférences de mouvement
+
 **Contenu principal:**
     _Contenu principal_	                _Espace restant_
     Marge intérieure du contenu	        24 px
-    En-tête personnalisé	            88 px
     Cartes récapitulatives	            96 px
-    Planning	                        420 px
     Tâches prioritaires	                420 px
     Prochains événements	            232 px
     Objectifs	                        172 px
@@ -227,6 +332,74 @@ Identifiant	            Automatique	                Identifiant unique
 **Widgets:**
     Espacement entre widgets	16 px
     Marge intérieure des widgets	20 px
+
+**Widget Plannning**
+_Propriété_	                    _Valeur proposée_
+Largeur	                        4 colonnes sur 12
+Hauteur de référence	        420 px
+Marge intérieure	            20 px
+Rayon des angles	            12 px
+Bordure	                        1 px
+Titre	                        18 px, semi-gras
+Icône du widget	                22 px
+Boutons de navigation	        32 × 32 px
+Sélecteur de vue	            32 px de hauteur
+Texte des événements	        11 à 12 px
+
+_Type_	                    _Couleur par défaut sans matière_
+Cours	                    Bleu	
+Examen	                    Rouge	
+Travail personnel	        Vert	
+Rendez-vous	                Orange	
+Événement personnel	        Violet	
+Autre	                    Gris	
+
+_Interaction_	                        _Résultat_
+Bouton + du widget	                    Page de création d'événement
+Clic sur une case horaire libre	        Date et heure préremplies
+Clic sur une journée du mois	        Consultation de la journée
+Bouton Créer de la topbar	            Création rapide classique
+Bouton Créer mobile	                    Création rapide classique
+
+_Situation_	                    _Comportement proposé_
+Semestre actuel	                Affichage de la semaine actuelle
+Semestre passé	                Affichage de la dernière semaine de la période
+Semestre futur	                Affichage de la première semaine de la période
+Période archivée	            Consultation des anciens événements
+Aucune période active	        Planning personnel accessible
+Éléments personnels	            Selon le filtre académique validé
+
+_Attribut_	            _Type_	                _Fonction_
+id	                    string	                Identifiant unique
+title	                string	                Intitulé
+description	            string ou null	        Description
+type	                string	                Catégorie
+subjectId	            string ou null	        Matière associée
+academicPeriodId	    string ou null	        Période académique
+startDate	            string	                Date et heure de début
+endDate	                string	                Date et heure de fin
+allDay	                boolean	                Événement sur la journée entière
+location	            string ou null	        Lieu
+color	                string ou null	        Couleur personnalisée
+createdAt	            string	                Date de création
+updatedAt	            string	                Dernière modification
+
+Fonctionnalité	        Décision retenue
+Vue par défaut	        Semaine sur ordinateur et tablette, jour sur téléphone
+Vue journalière	        Liste chronologique
+Plage horaire	        Personnalisable et adaptative
+Week-end	            Toujours visible
+Couleurs	            Selon la matière, sinon selon le type
+Consultation	        Fenêtre d'aperçu avec accès au module et à la modification
+Création	            Possible depuis une case horaire libre
+Chevauchement	        Autorisé avec avertissement et affichage côte à côte
+Heure actuelle	        Ligne horizontale dynamique
+Échéances des tâches	Affichage configurable
+Glisser-déposer	        Réservé au module Planning complet
+Vue mensuelle	        Points colorés et compteur
+
+**Widget Tâches prioritaires**
+**voir ChatGPT**
 
 **Boutons:**
     Hauteur standard des boutons	40 px
