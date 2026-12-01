@@ -40,17 +40,47 @@ Couleurs principales:
         Surface -> #FFFFFF : Cartes, menus et fenêtres
         Bordure -> #DFE5F1 : Séparations et contours
         Texte secondaire -> #65728A : Descriptions et informations secondaires
+    Thème sombre:
+        Bleu principal -> #3984F6 : Actions et éléments actifs
+        Bleu nuit -> #101C36 : Fond général
+        Surface -> #192A4A : Cartes et panneaux
+        Surface secondaire -> #233656 : Menus et éléments surélevés
+        Bordure -> #344564 : Contours et séparations
+        Texte principal -> #F1F5FC : Titres et informations
 
 Couleurs fonctionnelles:
     Vert : Terminé, réussite, validation
-    Orange : Attention, priorité moyenne
+    Orange : Attention, priorité moyenne, échéance proche
     Rouge : Urgence, retard, priorité haute
-    Violet : Éléments secondaires, catégories
+    Violet : Éléments secondaires, catégories, informations particulières
+    Cyan : Informations complémentaires
 
 Formes et composants:
-    Cartes avec coins arrondis et rayon homogène.
-    Bordures discrètes.
-    Icônes simples et reconnaissables.
-    Boutons bleus pour actions principales.
+    Cartes (avec coins arrondis de 12 px) et rayon homogène.
+    Bordures discrètes (1px).
+    Icônes simples et reconnaissables (arrondi de 20 à 22px).
+    Boutons bleus pour actions principales (arrondi de 8 px).
     Animations courtes lors des interactions.
-    Typographie moderne et lisible (*Inter* par exemple)
+    Typographie moderne et lisible (*Inter* par exemple):
+        Titres : Inter SemiBold ou Bold
+        Texte courant : Inter Regular
+        Boutons et navigation : Inter Medium
+        Chiffres et statistiques : Inter SemiBold
+    Champ de saisie (arrondi de 8px)
+    Fenêtres modales (arrondi de 16px)
+    Espacement standard (multiples de 4px)
+
+Animations:
+    Survol d'un bouton : changement léger de fond.
+    Ouverture d'un menu : apparition progressive.
+    Validation d'une tâche : transition visuelle.
+    Changement de thème : transition douce.
+    Navigation : transition courte, sans animation excessive.
+
+Dimensions:
+    Sidebar	236 px
+    Sidebar réduite	76 px
+    Barre supérieure	80 px
+    Contenu principal	Espace restant
+    Marges du contenu	24 à 30 px
+    Espacement entre widgets	12 à 16 px
